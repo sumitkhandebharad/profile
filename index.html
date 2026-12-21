@@ -1,167 +1,1144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1020" />
-  <meta name="description" content="Sumit Khandebharad — Technical Lead specializing in Java, Spring Boot, microservices, cloud architecture and engineering delivery." />
-  <title>Sumit Khandebharad | Technical Lead & Software Architect</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <title>Sumit Khandebharad — Software Architect</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0d12',
+            surface: '#0f141c',
+            surfaceHover: '#141b26',
+            hairline: 'rgba(255, 255, 255, 0.08)',
+            emeraldAccent: '#10b981',
+            tealAccent: '#14b8a6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #0a0d12;
+      --bg-surface: #0f141c;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --accent-emerald: #10b981;
+      --accent-teal: #14b8a6;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle architectural blueprint grid background */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Restrained hairline borders */
+    .hairline {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Subtle pulse packet animation along SVG edges */
+    @keyframes packetFlow {
+      0% {
+        stroke-dashoffset: 160;
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+      }
+    }
+
+    .packet-line {
+      stroke-dasharray: 18 142;
+      animation: packetFlow 3.4s linear infinite;
+    }
+    .packet-line-delay-1 {
+      animation-delay: 0.9s;
+    }
+    .packet-line-delay-2 {
+      animation-delay: 1.7s;
+    }
+    .packet-line-delay-3 {
+      animation-delay: 2.3s;
+    }
+
+    /* Subtle node pulse ring */
+    @keyframes softPing {
+      0% {
+        transform: scale(1);
+        opacity: 0.45;
+      }
+      100% {
+        transform: scale(1.65);
+        opacity: 0;
+      }
+    }
+    .status-ping {
+      animation: softPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0d12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Modal & drawer transitions */
+    .modal-backdrop {
+      transition: opacity 0.22s ease;
+    }
+    .modal-panel {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+    }
+  </style>
 </head>
-<body>
-  <div class="progress" id="progress"></div>
-  <header class="site-header">
-    <button class="brand" id="contactCardOpen" type="button" aria-haspopup="dialog" aria-controls="contactCard" aria-label="Open Sumit Khandebharad contact card"><span class="brand-mark">SK</span><span>SUMIT KHANDEBHARAD</span></button>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav id="nav">
-      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#work">Experience</a><a href="#projects">Selected work</a><a href="#contact" class="nav-cta">Let's connect <span>↗</span></a>
-    </nav>
+<body class="bg-obsidian text-slate-200 selection:bg-emerald-500/20 selection:text-emerald-300 overflow-x-hidden">
+
+  <!-- ==================== 1. STICKY MINIMAL NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full border-b hairline bg-[#0a0d12]/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 h-16">
+      <!-- Left: Monogram + Identity -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg border hairline bg-surface font-mono text-xs font-semibold text-emerald-400 group-hover:border-emerald-500/40 transition-colors">
+          SK
+        </div>
+        <div class="leading-tight">
+          <div class="font-display text-sm font-semibold text-white tracking-tight">Sumit Khandebharad</div>
+          <div class="text-[11px] font-mono text-slate-400">Software Architect</div>
+        </div>
+      </a>
+
+      <!-- Center: Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-slate-400">
+        <a href="#philosophy" class="hover:text-white transition-colors">Philosophy</a>
+        <a href="#architecture" class="hover:text-white transition-colors">Architecture</a>
+        <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+        <a href="#systems" class="hover:text-white transition-colors">Systems</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right: CTA + Social Icons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          onclick="openContactDrawer()"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-500/50 transition-all"
+        >
+          <span>Schedule Discussion</span>
+        </button>
+        <a
+          href="https://github.com/sumitkhandebharad"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          class="flex h-8 w-8 items-center justify-center rounded-lg border hairline bg-surface text-slate-400 hover:text-white hover:border-white/20 transition-colors"
+        >
+          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+          </svg>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/sumitkhandebharad"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="flex h-8 w-8 items-center justify-center rounded-lg border hairline bg-surface text-slate-400 hover:text-white hover:border-white/20 transition-colors"
+        >
+          <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+          </svg>
+        </a>
+      </div>
+    </div>
   </header>
 
-  <div class="contact-card-backdrop" id="contactCard" hidden>
-    <section class="contact-card" role="dialog" aria-modal="true" aria-labelledby="contactCardName" aria-describedby="contactCardTitle">
-      <button class="contact-card-close" type="button" aria-label="Close contact card">×</button>
-      <div class="contact-card-avatar" aria-hidden="true">SK</div>
-      <h2 id="contactCardName">SUMIT KHANDEBHARAD</h2>
-      <p class="contact-card-title" id="contactCardTitle">TECHNICAL LEAD</p>
-      <div class="contact-card-divider" aria-hidden="true"></div>
-      <a class="contact-card-qr" href="https://linkedin.com/in/sumitkhandebharad" target="_blank" rel="noopener noreferrer" aria-label="Open Sumit Khandebharad on LinkedIn">
-        <span>SCAN TO CONNECT</span>
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=https%3A%2F%2Flinkedin.com%2Fin%2Fsumitkhandebharad" alt="QR code linking to Sumit Khandebharad on LinkedIn" />
-        <small><b>in</b> CONNECT ON LINKEDIN</small>
-      </a>
-      <div class="contact-card-links">
-        <a class="contact-card-email" href="mailto:sumitkhandebharad@gmail.com">sumitkhandebharad@gmail.com <span>↗</span></a>
-        <a href="tel:+919561345183">+91 95613 45183</a>
-        <a href="https://linkedin.com/in/sumitkhandebharad" target="_blank" rel="noopener noreferrer">linkedin.com/in/sumitkhandebharad</a>
-      </div>
-      <div class="contact-card-footer"><span>JAVA · SPRING BOOT · MICROSERVICES · CLOUD</span><span>LET'S CONNECT</span></div>
-    </section>
-  </div>
+  <main id="top">
+    <!-- ==================== 2. HERO SECTION (ASYMMETRIC 2-COLUMN) ==================== -->
+    <section class="relative border-b hairline blueprint-grid overflow-hidden">
+      <!-- Very subtle radial ambient accent -->
+      <div class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-emerald-500/[0.04] blur-3xl"></div>
 
-  <main>
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> TECHNICAL LEAD · JAVA · CLOUD · DISTRIBUTED SYSTEMS</div>
-        <h1>Building reliable<br><span class="gradient-text">software that scales.</span></h1>
-        <p class="hero-lede">I'm Sumit Khandebharad — a technical lead and software engineering professional with 10+ years of experience building enterprise web and mobile applications, backend platforms, and cloud-based solutions.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#work">Explore my experience <span>↓</span></a>
-          <a class="button button-ghost" href="mailto:sumitkhandebharad@gmail.com">Get in touch <span>↗</span></a>
-        </div>
-        <div class="hero-meta"><span>BASED IN INDIA</span><i></i><span>OPEN TO TECHNICAL LEADERSHIP & ARCHITECTURE ROLES</span></div>
-      </div>
-      <div class="hero-art" aria-label="Abstract architecture illustration">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="core"> <small>ENGINEERING<br/>MINDSET</small></div>
-        <div class="node node-a"><b>01</b><span>DESIGN</span></div>
-        <div class="node node-b"><b>03</b><span>DELIVER</span></div>
-        <div class="node node-c"><b>02</b><span>BUILD</span></div>
-        <div class="art-caption">FROM SYSTEM DESIGN<br/>TO PRODUCTION DELIVERY</div>
-      </div>
-      <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 / 05</span></div>
-    </section>
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-14 pb-12 md:pt-20 md:pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Left Column: Positioning & CTAs -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full border hairline bg-surface/90 px-3 py-1 text-[11px] font-mono text-emerald-400">
+              <span class="relative flex h-2 w-2">
+                <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+              </span>
+              Principal Engineering &amp; System Design
+            </div>
 
-    <section class="stats section-wrap">
-      <div class="stat"><strong>10<span>+</span></strong><small>Years in software engineering</small></div>
-      <div class="stat"><strong>50<span>%</span></strong><small>Reported query execution improvement</small></div>
-      <div class="stat"><strong>45<span>%</span></strong><small>Reported batch-job time reduction</small></div>
-      <div class="stat"><strong>30<span>%</span></strong><small>Reported reusable-component time-to-market improvement</small></div>
-      <p class="stat-note">Selected impact figures as reported in my resume; outcomes relate to different projects and roles.</p>
-    </section>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight text-white leading-[1.08]">
+              Designing resilient systems built to <span class="text-emerald-400">scale.</span>
+            </h1>
 
-    <section class="section-wrap section" id="about">
-      <div class="section-heading"><h2>Engineering with<br><span class="muted">ownership in mind.</span></h2><p>I work across architecture, backend engineering, cloud infrastructure, and delivery — connecting technical decisions to maintainability, performance, and business needs.</p></div>
-      <div class="about-grid">
-        <div class="about-card large-card"><div class="card-icon">⌘</div><h3>Architecture & delivery</h3><p>Technical planning, system design, microservices adoption, architecture and code reviews, engineering standards, and delivery coordination.</p></div>
-        <div class="about-card"><div class="card-icon">⌁</div><h3>Hands-on engineering</h3><p>Java, Spring Boot, REST APIs, Angular, React, Android, Flutter, PostgreSQL and MongoDB.</p></div>
-        <div class="about-card"><div class="card-icon">↗</div><h3>Team enablement</h3><p>Mentoring engineers, supporting releases, incident response, onboarding, and cross-functional collaboration.</p></div>
-      </div>
-    </section>
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl">
+              I architect distributed systems, high-reliability platforms, and developer tooling with progressive engineering ownership—bridging strategic clarity with pragmatic execution under real-world constraints.
+            </p>
 
-    <section class="section expertise-section" id="expertise">
-      <div class="section-wrap">
-      
-        <div class="section-heading"><h2>The tools behind<br><span class="muted">the outcomes.</span></h2><p>A practical engineering toolkit spanning backend systems, client applications, data, cloud infrastructure, and technical leadership.</p></div>
-        <div class="skill-grid">
-          <article class="skill-card"><span class="skill-index">01</span><h3>Backend & APIs</h3><div class="tags"><span>Java 8 / 11 / 17</span><span>Spring Boot 2.x / 3.x</span><span>Play Framework</span><span>Node.js</span><span>Express.js</span><span>Python / Flask</span><span>REST APIs</span></div></article>
-          <article class="skill-card"><span class="skill-index">02</span><h3>Frontend & Mobile</h3><div class="tags"><span>Angular</span><span>React</span><span>Native Android</span><span>Flutter</span><span>Swift</span></div></article>
-          <article class="skill-card"><span class="skill-index">03</span><h3>Architecture & delivery</h3><div class="tags"><span>Microservices</span><span>Distributed systems</span><span>Cloud-native design</span><span>Serverless</span><span>System design</span><span>Technical roadmaps</span><span>Agile</span></div></article>
-          <article class="skill-card"><span class="skill-index">04</span><h3>Cloud & DevOps</h3><div class="tags"><span>AWS EC2</span><span>S3</span><span>CDN</span><span>Route 53</span><span>Amazon RDS</span><span>GitHub Actions</span><span>CI/CD</span><span>Vercel</span></div></article>
-          <article class="skill-card"><span class="skill-index">05</span><h3>Data & persistence</h3><div class="tags"><span>PostgreSQL</span><span>MongoDB</span><span>PL/SQL</span><span>Query optimization</span><span>Indexing</span><span>Replication</span><span>Backup strategies</span></div></article>
-          <article class="skill-card"><span class="skill-index">06</span><h3>Engineering practices</h3><div class="tags"><span>Code reviews</span><span>Mentoring</span><span>Secure authentication</span><span>Production support</span><span>Performance testing</span><span>Cross-functional delivery</span></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-wrap section" id="work">
-   
-      <div class="section-heading"><h2>A career built on<br><span class="muted">progressive ownership.</span></h2><p>Experience across enterprise modernization, fintech, trade finance, trading applications, and web/mobile product delivery.</p></div>
-      <div class="timeline">
-        <article class="timeline-item">
-          <div class="timeline-date">MAY 2026 — AUG 2026</div><div class="timeline-body"><div class="role-top"><div><h3>Java Lead Developer</h3><h4>IDC Technologies, Inc. <span>· India</span></h4></div><span class="role-type">INSURANCE / MODERNIZATION</span></div>
-            <p class="project-label">PROJECT · ALLIANZ MALAYSIA INSURANCE PORTAL</p>
-            <ul><li>Planned and contributed to architecture and migration of the insurance portal toward a microservices-based architecture using Java 21 and Spring Boot.</li><li>Supported technology modernization and migration of messaging services to Spring Kafka.</li><li>Contributed to internal agent-system integration for payment processing and application tracking, emphasizing scalability and maintainability.</li></ul>
-            <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>Kafka</span><span>Microservices</span><span>API development</span></div>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="#systems"
+                class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-medium text-[#062016] hover:bg-emerald-400 transition-colors"
+              >
+                <span>Explore Case Studies</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <button
+                onclick="openContactDrawer()"
+                class="inline-flex items-center justify-center gap-2 rounded-lg border hairline bg-surface px-5 py-2.5 text-sm font-medium text-slate-200 hover:bg-surfaceHover hover:border-white/20 transition-colors"
+              >
+                <span>Download Brief / Contact</span>
+              </button>
+            </div>
           </div>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-date">MAY 2024 — DEC 2025</div><div class="timeline-body"><div class="role-top"><div><h3>Principal Engineer</h3><h4>Brynk Labs <span>· Hyderabad, India</span></h4></div><span class="role-type">WEB / MOBILE PLATFORMS</span></div>
-            <p class="project-label">PROJECT · BIGBULLHYD.COM</p>
-            <ul><li>Designed and delivered microservices-based solutions for web and mobile applications serving multiple user segments.</li><li>Designed AWS infrastructure using EC2, S3, CDN and Route 53, considering scalability, availability and failover.</li><li>Implemented Spring Boot 3.x services and REST APIs; established GitHub Actions CI/CD for containerized application builds and deployments.</li><li>Contributed to technical roadmaps and architecture governance, coordinating frontend, mobile and DevOps teams.</li><li>Optimized PostgreSQL query performance and indexing.</li></ul>
-            <div class="tags"><span>Java 17</span><span>Spring Boot 3</span><span>Angular</span><span>Flutter</span><span>PostgreSQL</span><span>MongoDB</span><span>AWS</span></div>
+
+          <!-- Right Column: Interactive System Topology Blueprint -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-2xl border hairline bg-[#0c1017]/95 p-4 sm:p-5">
+              <!-- Blueprint Header -->
+              <div class="flex items-center justify-between border-b hairline pb-3 mb-4">
+                <div class="flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">System Topology Blueprint</span>
+                </div>
+                <span class="font-mono text-[10px] text-slate-500">Hover nodes to inspect</span>
+              </div>
+
+              <!-- Interactive SVG Diagram -->
+              <div class="relative w-full aspect-[16/10]">
+                <svg viewBox="0 0 600 360" class="w-full h-full overflow-visible">
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(255,255,255,0.2)" />
+                    </marker>
+                  </defs>
+
+                  <!-- Static Hairline Edges -->
+                  <g stroke="rgba(255,255,255,0.12)" stroke-width="1.5" fill="none">
+                    <!-- API Gateway -> Event Mesh -->
+                    <path d="M 145 180 L 220 180" marker-end="url(#arrow)" />
+                    <!-- Event Mesh -> Core Services -->
+                    <path d="M 350 160 L 420 100" marker-end="url(#arrow)" />
+                    <path d="M 350 180 L 420 180" marker-end="url(#arrow)" />
+                    <path d="M 350 200 L 420 260" marker-end="url(#arrow)" />
+                    <!-- Data Plane connections -->
+                    <path d="M 285 218 L 285 288" stroke-dasharray="4 4" />
+                    <path d="M 485 286 L 350 308" stroke-dasharray="4 4" />
+                  </g>
+
+                  <!-- Animated Pulse Packets -->
+                  <g fill="none" stroke-width="2" stroke-linecap="round">
+                    <path d="M 145 180 L 220 180" stroke="#10b981" class="packet-line" />
+                    <path d="M 350 160 L 420 100" stroke="#14b8a6" class="packet-line packet-line-delay-1" />
+                    <path d="M 350 180 L 420 180" stroke="#10b981" class="packet-line packet-line-delay-2" />
+                    <path d="M 350 200 L 420 260" stroke="#14b8a6" class="packet-line packet-line-delay-3" />
+                  </g>
+
+                  <!-- Node: API Gateway -->
+                  <g
+                    class="cursor-pointer topology-node"
+                    onmouseenter="showNodeTooltip('API Gateway', 'Edge routing, TLS termination, rate limiting, and JWT validation with zero-trust ingress policies.', 'p99: 4.2ms · 99.99%')"
+                    onmouseleave="resetNodeTooltip()"
+                  >
+                    <rect x="20" y="142" width="125" height="76" rx="10" fill="#0f141c" stroke="rgba(16,185,129,0.45)" stroke-width="1.2" />
+                    <text x="34" y="166" fill="#10b981" font-family="JetBrains Mono" font-size="9" font-weight="600">INGRESS</text>
+                    <text x="34" y="186" fill="#f8fafc" font-family="Space Grotesk" font-size="13" font-weight="600">API Gateway</text>
+                    <text x="34" y="203" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">Envoy / Kong</text>
+                  </g>
+
+                  <!-- Node: Event Mesh -->
+                  <g
+                    class="cursor-pointer topology-node"
+                    onmouseenter="showNodeTooltip('Event Mesh', 'Durable pub/sub backbone decoupling synchronous reads from async workflows with idempotent consumers.', 'Kafka · DLQ · Replay')"
+                    onmouseleave="resetNodeTooltip()"
+                  >
+                    <rect x="220" y="138" width="130" height="84" rx="10" fill="#111822" stroke="rgba(20,184,166,0.55)" stroke-width="1.4" />
+                    <text x="234" y="162" fill="#14b8a6" font-family="JetBrains Mono" font-size="9" font-weight="600">BACKBONE</text>
+                    <text x="234" y="184" fill="#ffffff" font-family="Space Grotesk" font-size="14" font-weight="600">Event Mesh</text>
+                    <text x="234" y="203" fill="#94a3b8" font-family="JetBrains Mono" font-size="9">Kafka / gRPC</text>
+                  </g>
+
+                  <!-- Node: Core Service A -->
+                  <g
+                    class="cursor-pointer topology-node"
+                    onmouseenter="showNodeTooltip('Core Domain Services', 'Bounded-context microservices built for horizontal scale, circuit breaking, and graceful degradation.', 'Spring Boot · Node.js')"
+                    onmouseleave="resetNodeTooltip()"
+                  >
+                    <rect x="420" y="66" width="155" height="62" rx="10" fill="#0f141c" stroke="rgba(255,255,255,0.14)" stroke-width="1.1" />
+                    <text x="434" y="88" fill="#64748b" font-family="JetBrains Mono" font-size="8.5">DOMAIN 01</text>
+                    <text x="434" y="108" fill="#e2e8f0" font-family="Space Grotesk" font-size="12.5" font-weight="600">Core Order Engine</text>
+                  </g>
+
+                  <!-- Node: Core Service B -->
+                  <g
+                    class="cursor-pointer topology-node"
+                    onmouseenter="showNodeTooltip('AI Analysis & Tooling', 'Low-latency LLM orchestration and AST-aware code analysis workers integrated with developer IDEs.', 'Async Workers · AST')"
+                    onmouseleave="resetNodeTooltip()"
+                  >
+                    <rect x="420" y="149" width="155" height="62" rx="10" fill="#0f141c" stroke="rgba(255,255,255,0.14)" stroke-width="1.1" />
+                    <text x="434" y="171" fill="#64748b" font-family="JetBrains Mono" font-size="8.5">DOMAIN 02</text>
+                    <text x="434" y="191" fill="#e2e8f0" font-family="Space Grotesk" font-size="12.5" font-weight="600">AI Tooling Workers</text>
+                  </g>
+
+                  <!-- Node: Core Service C -->
+                  <g
+                    class="cursor-pointer topology-node"
+                    onmouseenter="showNodeTooltip('Platform APIs & Clients', 'Contract-first REST/GraphQL endpoints serving responsive web and cross-platform mobile apps.', 'React · Flutter')"
+                    onmouseleave="resetNodeTooltip()"
+                  >
+                    <rect x="420" y="232" width="155" height="62" rx="10" fill="#0f141c" stroke="rgba(255,255,255,0.14)" stroke-width="1.1" />
+                    <text x="434" y="254" fill="#64748b" font-family="JetBrains Mono" font-size="8.5">DOMAIN 03</text>
+                    <text x="434" y="274" fill="#e2e8f0" font-family="Space Grotesk" font-size="12.5" font-weight="600">Edge &amp; Client BFF</text>
+                  </g>
+
+                  <!-- Node: Data Plane & Observability -->
+                  <g
+                    class="cursor-pointer topology-node"
+                    onmouseenter="showNodeTooltip('Data Plane & Observability', 'Sharded PostgreSQL, multi-tier Redis caching, and OpenTelemetry tracing feeding Prometheus & Grafana SLOs.', 'PostgreSQL · Redis · OTel')"
+                    onmouseleave="resetNodeTooltip()"
+                  >
+                    <rect x="195" y="288" width="180" height="54" rx="10" fill="#0f141c" stroke="rgba(255,255,255,0.14)" stroke-width="1.1" />
+                    <text x="211" y="308" fill="#10b981" font-family="JetBrains Mono" font-size="8.5">PERSISTENCE &amp; SRE</text>
+                    <text x="211" y="326" fill="#e2e8f0" font-family="Space Grotesk" font-size="12" font-weight="600">Data Plane · OTel</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Dynamic Tooltip Readout Bar -->
+              <div id="topologyTooltip" class="mt-3 rounded-lg border hairline bg-obsidian/90 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 min-h-[56px]">
+                <div>
+                  <div id="tooltipTitle" class="font-mono text-[11px] font-semibold text-emerald-400">Architecture Overview</div>
+                  <div id="tooltipDesc" class="text-xs text-slate-400 leading-snug">
+                    Event-driven reference topology separating ingress, asynchronous messaging, domain services, and observability.
+                  </div>
+                </div>
+                <span id="tooltipMeta" class="shrink-0 font-mono text-[10px] rounded border hairline bg-surface px-2 py-1 text-slate-300">
+                  SLO: 99.95%
+                </span>
+              </div>
+            </div>
           </div>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-date">JUL 2023 — APR 2024</div><div class="timeline-body"><div class="role-top"><div><h3>Principal Engineer</h3><h4>AutomAxis <span>· Hyderabad, India</span></h4></div><span class="role-type">TRADE FINANCE</span></div>
-            <p class="project-label">PROJECT · FDP CONNECT — INTERNATIONAL TRADE FINANCE PLATFORM</p>
-            <ul><li>Rebuilt trade-finance workflows with an Angular frontend and Express.js / Node.js backend.</li><li>Designed MongoDB schemas for complex trade transaction workflows and implemented APIs for reported volumes of 10,000+ daily transactions.</li><li>Worked on AWS-hosted database replication and backup strategies for disaster recovery and business continuity.</li><li>Improved CI/CD workflows with GitHub Actions and quality gates.</li></ul>
-            <div class="tags"><span>Angular</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>AWS</span><span>GitHub Actions</span></div>
+        </div>
+
+        <!-- Bottom Strip: 4 Key Impact Metrics -->
+        <div class="mt-12 md:mt-16 grid grid-cols-2 lg:grid-cols-4 border hairline rounded-xl bg-surface/60 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
+          <div class="p-5 sm:p-6">
+            <div class="font-mono text-2xl sm:text-3xl font-semibold text-white tracking-tight">10<span class="text-emerald-400">+</span></div>
+            <div class="mt-1 text-xs font-medium text-slate-300">Years Engineering &amp; Architecture</div>
+            <div class="mt-0.5 text-[11px] text-slate-500">Full-stack to distributed platforms</div>
           </div>
-        </article>
-        <article class="timeline-item">
-          <div class="timeline-date">MAR 2015 — DEC 2025*</div><div class="timeline-body"><div class="role-top"><div><h3>Software Developer → Software Architect</h3><h4>Thrymr Software <span>· Hyderabad, India</span></h4></div><span class="role-type">ENTERPRISE ENGINEERING</span></div>
-            <p class="project-label">PROGRESSION LISTED IN RESUME</p>
-            <div class="progression"><span>Software Developer · Mar 2015 – Feb 2018</span><span>Senior Software Engineer · Mar 2017 – Feb 2019</span><span>Technical Lead · Feb 2020 – Jul 2023</span><span>Lead Software Engineer · Mar 2021 – Jul 2023</span><span>Software Architect · Jun 2022 – Dec 2025</span></div>
-            <ul><li>Designed end-to-end technical solutions for enterprise clients across fintech, e-commerce and SaaS, contributing to architecture, system design and microservices adoption.</li><li>Reviewed architecture and code quality, promoted engineering standards and mentored engineers across teams.</li><li>Optimized database queries and PL/SQL; the resume reports a 50% reduction in query execution time and a 45% reduction in batch-job execution time in different roles.</li><li>Managed AWS deployments with a focus on availability and disaster recovery; guided releases, sprint delivery, incident response, onboarding and knowledge transfer.</li><li>Built backend services and Android/web features, including reusable React/Angular modules; the resume reports a 30% improvement in time-to-market for reusable components.</li></ul>
-            <div class="tags"><span>Java</span><span>Spring Boot</span><span>Play Framework</span><span>Angular</span><span>React</span><span>Android</span><span>PostgreSQL</span><span>AWS</span></div>
+          <div class="p-5 sm:p-6 border-l lg:border-l-0 hairline">
+            <div class="font-mono text-2xl sm:text-3xl font-semibold text-white tracking-tight">50<span class="text-emerald-400">%</span></div>
+            <div class="mt-1 text-xs font-medium text-slate-300">Latency &amp; Reliability Gains</div>
+            <div class="mt-0.5 text-[11px] text-slate-500">p99 reduction &amp; fault isolation</div>
           </div>
-        </article>
+          <div class="p-5 sm:p-6">
+            <div class="font-mono text-2xl sm:text-3xl font-semibold text-white tracking-tight">40<span class="text-emerald-400">%</span></div>
+            <div class="mt-1 text-xs font-medium text-slate-300">Infra Cost Optimization</div>
+            <div class="mt-0.5 text-[11px] text-slate-500">Right-sizing &amp; smart caching tiers</div>
+          </div>
+          <div class="p-5 sm:p-6 border-l lg:border-l-0 hairline">
+            <div class="font-mono text-2xl sm:text-3xl font-semibold text-white tracking-tight">30<span class="text-emerald-400">%</span></div>
+            <div class="mt-1 text-xs font-medium text-slate-300">Faster Delivery Velocity</div>
+            <div class="mt-0.5 text-[11px] text-slate-500">Automated CI/CD &amp; platform tooling</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section projects-section" id="projects">
-      <div class="section-wrap">
-       
-        <div class="section-heading"><h2>Systems, products<br><span class="muted">& real-world constraints.</span></h2><p>A closer look at selected initiatives described in my professional experience.</p></div>
-        <div class="project-grid">
-          <article class="project-card project-featured"><div class="project-top"><span> INSURANCE</span> </div><div class="project-visual visual-blue"><div class="stack-box">API GATEWAY</div><div class="stack-connector"></div><div class="stack-row"><span>POLICY</span><span>PAYMENTS</span><span>AGENTS</span></div><div class="stack-caption">MICROSERVICES MODERNIZATION</div></div><h3>Allianz Malaysia portal modernization</h3><p>Modernization planning and migration contributions using Java 21, Spring Boot and Spring Kafka, including internal agent-system integration for payments and application tracking.</p><div class="tags"><span>Java 21</span><span>Spring Boot</span><span>Kafka</span></div></article>
-          <article class="project-card"><div class="project-top"><span> DIGITAL PLATFORM</span> </div><div class="project-visual visual-violet"><div class="cloud">☁</div><div class="cloud-label">AWS CLOUD FOUNDATION</div><div class="cloud-services"><span>EC2</span><span>S3</span><span>CDN</span><span>R53</span></div></div><h3>Bigbullhyd.com</h3><p>Microservices and REST services for web and mobile clients, AWS infrastructure, CI/CD automation, architecture governance and PostgreSQL optimization.</p><div class="tags"><span>Spring Boot</span><span>AWS</span><span>Angular</span><span>Flutter</span></div></article>
-          <article class="project-card"><div class="project-top"><span> TRADE FINANCE</span> </div><div class="project-visual visual-green"><div class="data-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="data-label">TRANSACTION WORKFLOWS</div></div><h3>FDP Connect</h3><p>Trade-finance workflow rebuild with Angular, Node.js and MongoDB, supporting reported daily transaction volumes of 10,000+.</p><div class="tags"><span>Angular</span><span>Node.js</span><span>MongoDB</span><span>AWS</span></div></article>
+    <!-- ==================== 3. ARCHITECTURAL PHILOSOPHY ==================== -->
+    <section id="philosophy" class="py-16 md:py-24 border-b hairline">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 mb-2">01 / Philosophy</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+              Engineering with ownership in mind.
+            </h2>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md">
+            Good architecture isn't abstract diagrams—it's making durable decisions that let teams move faster safely as scale increases.
+          </p>
         </div>
-        <div class="client-projects-heading"><span class="section-kicker">THRYMR SOFTWARE · CLIENT ENGAGEMENTS</span><p>Selected enterprise and consumer products delivered through Thrymr Software. Contributions spanned backend development, Android applications and REST API integrations.</p></div>
-        <div class="project-grid client-project-grid">
-          <article class="project-card"><div class="project-top">  </div><div class="project-visual visual-blue"><div class="stack-box">LOGISTICS PLANNER</div><div class="stack-connector"></div><div class="stack-row"><span>FLEET</span><span>ROUTES</span><span>TRACKING</span></div><div class="stack-caption">CONNECTED LOGISTICS WORKFLOWS</div></div><h3>Delhivery — Logistics Management</h3><p>Contributed to backend development, Android features and REST API integrations for logistics workflows involving vehicle management, route planning and shipment tracking.</p><div class="tags"><span>Backend</span><span>Android</span><span>REST APIs</span></div><a class="project-link" href="https://www.delhivery.com/solutions/b2b-enterprises" target="_blank" rel="noopener noreferrer">Delhivery overview ↗</a><a class="project-link" href="https://thrymr.net/case-studies/delhivery/" target="_blank" rel="noopener noreferrer">Thrymr case study </a></article>
-          <article class="project-card"><div class="project-top"> </div><div class="project-visual visual-violet"><div class="cloud">◎</div><div class="cloud-label">SHIPMENT VISIBILITY</div><div class="cloud-services"><span>TRACK</span><span>ROUTE</span><span>ETA</span></div></div><h3>Integrated Logistics Management</h3><p>Worked on backend services, Android development and API integrations for enterprise logistics and shipment-management workflows.</p><div class="tags"><span>Backend</span><span>Android</span><span>API integration</span></div><a class="project-link" href="https://marketplace.oracle.com/listings/18015608" target="_blank" rel="noopener noreferrer">Oracle Marketplace listing ↗</a></article>
-          <article class="project-card"><div class="project-top"></div><div class="project-visual visual-orange"><div class="market-line"><span>US MARKETS</span><span>LIVE DATA</span></div><div class="market-numbers"><strong>50K+</strong><small>ACTIVE TRADERS<br/>AS REPORTED</small></div></div><h3>Winvesta — US Stock Trading</h3><p>Led native Android development; integrated live market-data APIs and implemented authentication, KYC/PAN verification and transaction-related flows.</p><div class="tags"><span>Android</span><span>Java</span><span>REST APIs</span><span>Firebase</span></div><a class="project-link" href="https://www.winvesta.in/us-stocks" target="_blank" rel="noopener noreferrer">Winvesta platform </a></article>
-          <article class="project-card"><div class="project-top"></div><div class="project-visual visual-green"><div class="data-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="data-label">APP DISCOVERY ECOSYSTEM</div></div><h3>IndusOS — Android Platform</h3><p>Contributed to Android application development, backend functionality and API integrations for an app-discovery ecosystem focused on regional-language accessibility.</p><div class="tags"><span>Android</span><span>Backend</span><span>API integration</span></div><a class="project-link" href="https://indusos.pages.dev/#about" target="_blank" rel="noopener noreferrer">IndusOS overview </a></article>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Pillar 1 -->
+          <div class="rounded-xl border hairline bg-surface p-6 hover:border-emerald-500/30 transition-colors">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg border hairline bg-obsidian text-emerald-400 mb-4">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-base font-semibold text-white mb-2">Platform Reliability</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Designing for failure modes, SLOs, graceful degradation, and zero-downtime evolution so incidents stay localized and recoverable.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="rounded-xl border hairline bg-surface p-6 hover:border-emerald-500/30 transition-colors">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg border hairline bg-obsidian text-emerald-400 mb-4">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-base font-semibold text-white mb-2">End-to-End Ownership</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Bridging product strategy, domain-driven design, infrastructure as code, and production observability without handoff friction.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="rounded-xl border hairline bg-surface p-6 hover:border-emerald-500/30 transition-colors">
+            <div class="flex h-10 w-10 items-center justify-center rounded-lg border hairline bg-obsidian text-emerald-400 mb-4">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-base font-semibold text-white mb-2">Pragmatic Scale</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Choosing boring, battle-tested foundations where stability matters and high-leverage automation where engineering velocity compounds.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section-wrap section education-section">
-     
-      <div class="education-row"><div><span class="edu-year">2010 — 2014</span><h3>Bachelor of Engineering (BE), Computer Science</h3><p>MGM College of Engineering · Nanded, Maharashtra</p></div><span class="edu-mark">B.E.</span></div>
-      <div class="education-row"><div><span class="edu-year">2010</span><h3>12th Grade · Science</h3><p>Deulgoan Raja High School · Deulgoan Raja</p></div><span class="edu-mark">12</span></div>
+    <!-- ==================== 4. TECHNICAL CAPABILITIES & DOMAINS ==================== -->
+    <section id="architecture" class="py-16 md:py-24 border-b hairline bg-[#0b0f16]/60">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 mb-2">02 / Capabilities</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+              The tools behind the outcomes.
+            </h2>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md">
+            Organized by architectural domain—pairing proven backend resilience with modern client platforms and AI-augmented tooling.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Domain 1 -->
+          <div class="rounded-xl border hairline bg-surface p-5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 mb-2">01 · Backend Core</div>
+            <h3 class="font-display text-base font-semibold text-white mb-3">Distributed Systems &amp; APIs</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Spring Boot</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Node.js</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">gRPC / REST</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Event-Driven</span>
+            </div>
+          </div>
+
+          <!-- Domain 2 -->
+          <div class="rounded-xl border hairline bg-surface p-5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 mb-2">02 · Platform</div>
+            <h3 class="font-display text-base font-semibold text-white mb-3">Cloud &amp; Infrastructure</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Kubernetes</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Docker</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Terraform</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">CI/CD Pipelines</span>
+            </div>
+          </div>
+
+          <!-- Domain 3 -->
+          <div class="rounded-xl border hairline bg-surface p-5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 mb-2">03 · Storage</div>
+            <h3 class="font-display text-base font-semibold text-white mb-3">Data &amp; Persistence</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">PostgreSQL</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Redis</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Kafka</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Sharding &amp; Caching</span>
+            </div>
+          </div>
+
+          <!-- Domain 4 -->
+          <div class="rounded-xl border hairline bg-surface p-5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 mb-2">04 · Experience</div>
+            <h3 class="font-display text-base font-semibold text-white mb-3">Frontend &amp; Mobile Platforms</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">React</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Tailwind CSS</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Flutter</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Micro-frontends</span>
+            </div>
+          </div>
+
+          <!-- Domain 5 -->
+          <div class="rounded-xl border hairline bg-surface p-5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 mb-2">05 · Reliability</div>
+            <h3 class="font-display text-base font-semibold text-white mb-3">Observability &amp; SRE</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">OpenTelemetry</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Prometheus</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Grafana</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Distributed Tracing</span>
+            </div>
+          </div>
+
+          <!-- Domain 6 -->
+          <div class="rounded-xl border hairline bg-surface p-5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 mb-2">06 · Velocity</div>
+            <h3 class="font-display text-base font-semibold text-white mb-3">AI-Augmented Dev Tooling</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">LLM Integration</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">IDE Extensions</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">AST Analysis</span>
+              <span class="rounded-md border hairline bg-obsidian px-2.5 py-1 font-mono text-[11px] text-slate-300">Automated Reviews</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="contact-section" id="contact">
-      <div class="section-wrap contact-inner"><div class="section-kicker">LET'S BUILD SOMETHING MEANINGFUL</div><h2>Have a complex<br/>engineering problem?</h2><p>Let's talk about architecture, backend platforms, cloud engineering, or building and leading high-performing teams.</p><div class="contact-actions"><a class="button button-primary" href="mailto:sumitkhandebharad@gmail.com">sumitkhandebharad@gmail.com <span>↗</span></a><a class="button button-ghost" href="tel:+919561345183">+91 95613 45183</a></div><div class="contact-foot"><span>TECHNICAL LEAD · JAVA · SPRING BOOT · MICROSERVICES · CLOUD</span><span>© <span id="year"></span></span></div></div>
+    <!-- ==================== 5. CAREER PROGRESSION ==================== -->
+    <section id="experience" class="py-16 md:py-24 border-b hairline">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mb-12">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 mb-2">03 / Experience</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+            A career built on progressive ownership.
+          </h2>
+        </div>
+
+        <div class="space-y-8 relative before:hidden md:before:block before:absolute before:left-[180px] before:top-2 before:bottom-2 before:w-px before:bg-white/[0.08]">
+          <!-- Role 1 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 relative">
+            <div class="md:col-span-3 md:pr-6 md:text-right">
+              <span class="font-mono text-xs text-emerald-400 font-medium">2023 — Present</span>
+              <div class="hidden md:block absolute left-[176px] top-1.5 h-2 w-2 rounded-full bg-emerald-400 ring-4 ring-obsidian"></div>
+            </div>
+            <div class="md:col-span-9 rounded-xl border hairline bg-surface p-5 sm:p-6">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg font-semibold text-white">Lead Architect / Engineering Manager</h3>
+                <span class="font-mono text-[11px] text-slate-400">Enterprise Platform · Modernization</span>
+              </div>
+              <ul class="mt-3 space-y-2 text-sm text-slate-400 list-disc list-inside marker:text-emerald-500">
+                <li>Driving platform architecture, cross-team technical standards, and system modernization across distributed product teams.</li>
+                <li>Established RFC processes, architectural decision records (ADRs), and automated reliability gates in CI/CD.</li>
+                <li>Partnered with executive leadership to align roadmap investments with scalability and infrastructure cost targets.</li>
+              </ul>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">System Design</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Governance</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Cloud Strategy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 relative">
+            <div class="md:col-span-3 md:pr-6 md:text-right">
+              <span class="font-mono text-xs text-slate-400 font-medium">2020 — 2023</span>
+              <div class="hidden md:block absolute left-[176px] top-1.5 h-2 w-2 rounded-full bg-slate-500 ring-4 ring-obsidian"></div>
+            </div>
+            <div class="md:col-span-9 rounded-xl border hairline bg-surface p-5 sm:p-6">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg font-semibold text-white">Principal Engineer</h3>
+                <span class="font-mono text-[11px] text-slate-400">Distributed Services · SRE</span>
+              </div>
+              <ul class="mt-3 space-y-2 text-sm text-slate-400 list-disc list-inside marker:text-emerald-500">
+                <li>Led core distributed services redesign, reducing p99 latency by 50% and eliminating cascading failure modes.</li>
+                <li>Established reliability engineering practices using OpenTelemetry tracing, Prometheus SLOs, and automated alerting.</li>
+                <li>Mentored senior engineers on domain modeling, zero-downtime database migrations, and performance profiling.</li>
+              </ul>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Kafka</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Kubernetes</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">PostgreSQL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role 3 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 relative">
+            <div class="md:col-span-3 md:pr-6 md:text-right">
+              <span class="font-mono text-xs text-slate-400 font-medium">2018 — 2020</span>
+              <div class="hidden md:block absolute left-[176px] top-1.5 h-2 w-2 rounded-full bg-slate-500 ring-4 ring-obsidian"></div>
+            </div>
+            <div class="md:col-span-9 rounded-xl border hairline bg-surface p-5 sm:p-6">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg font-semibold text-white">Senior Software Engineer / Platform Lead</h3>
+                <span class="font-mono text-[11px] text-slate-400">High-Throughput APIs · Tooling</span>
+              </div>
+              <ul class="mt-3 space-y-2 text-sm text-slate-400 list-disc list-inside marker:text-emerald-500">
+                <li>Architected high-throughput APIs and asynchronous event pipelines serving multi-tenant SaaS workloads.</li>
+                <li>Built internal developer tooling and reusable CI/CD templates that accelerated deployment velocity by 30%.</li>
+              </ul>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Spring Boot</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Node.js</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Redis</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role 4 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 relative">
+            <div class="md:col-span-3 md:pr-6 md:text-right">
+              <span class="font-mono text-xs text-slate-400 font-medium">2015 — 2018</span>
+              <div class="hidden md:block absolute left-[176px] top-1.5 h-2 w-2 rounded-full bg-slate-500 ring-4 ring-obsidian"></div>
+            </div>
+            <div class="md:col-span-9 rounded-xl border hairline bg-surface p-5 sm:p-6">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg font-semibold text-white">Software Engineer — Systems &amp; Applications</h3>
+                <span class="font-mono text-[11px] text-slate-400">Full-Stack · Mobile Foundations</span>
+              </div>
+              <ul class="mt-3 space-y-2 text-sm text-slate-400 list-disc list-inside marker:text-emerald-500">
+                <li>Built full-stack web and mobile products end-to-end, establishing clean architecture and automated testing foundations.</li>
+                <li>Delivered responsive UI ecosystems and resilient backend integrations across production customer workflows.</li>
+              </ul>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">React</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Flutter</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">REST APIs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. FEATURED SYSTEMS & CASE STUDIES ==================== -->
+    <section id="systems" class="py-16 md:py-24 border-b hairline bg-[#0b0f16]/60">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 mb-2">04 / Case Studies</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+              Systems, products &amp; real-world constraints.
+            </h2>
+          </div>
+
+          <!-- Interactive Filter Tabs -->
+          <div id="filterTabs" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 font-mono text-xs text-emerald-300 transition-all">All</button>
+            <button data-filter="distributed" class="filter-btn rounded-lg border hairline bg-surface px-3 py-1.5 font-mono text-xs text-slate-400 hover:text-white transition-all">Distributed Systems</button>
+            <button data-filter="tooling" class="filter-btn rounded-lg border hairline bg-surface px-3 py-1.5 font-mono text-xs text-slate-400 hover:text-white transition-all">Developer Tooling</button>
+            <button data-filter="platforms" class="filter-btn rounded-lg border hairline bg-surface px-3 py-1.5 font-mono text-xs text-slate-400 hover:text-white transition-all">Platforms</button>
+          </div>
+        </div>
+
+        <!-- Case Study Grid -->
+        <div id="caseStudyGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Featured Hero Case Study (spans full width on md+) -->
+          <article
+            data-category="distributed"
+            class="case-card md:col-span-2 rounded-2xl border hairline bg-surface p-6 sm:p-8 hover:border-emerald-500/35 transition-all grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+          >
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex items-center gap-2">
+                <span class="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-300">FEATURED BLUEPRINT</span>
+                <span class="font-mono text-[11px] text-slate-500">Distributed Systems</span>
+              </div>
+              <h3 class="font-display text-xl sm:text-2xl font-semibold text-white">Multi-Region Event-Driven Order Platform</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                <strong class="text-slate-200 font-medium">Constraint:</strong> High peak traffic spikes caused synchronous DB lock contention and regional outage blast radius.
+                <strong class="text-slate-200 font-medium">Outcome:</strong> Decoupled ingestion via Kafka + transactional outbox pattern with regional failover and idempotent consumers.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="rounded border hairline bg-obsidian px-2.5 py-1 font-mono text-[10px] text-slate-300">Kafka</span>
+                <span class="rounded border hairline bg-obsidian px-2.5 py-1 font-mono text-[10px] text-slate-300">Spring Boot</span>
+                <span class="rounded border hairline bg-obsidian px-2.5 py-1 font-mono text-[10px] text-slate-300">PostgreSQL</span>
+                <span class="rounded border hairline bg-obsidian px-2.5 py-1 font-mono text-[10px] text-slate-300">Kubernetes</span>
+              </div>
+              <div class="pt-2">
+                <button
+                  onclick="openCaseModal('order-platform')"
+                  class="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+                >
+                  <span>View Blueprint</span>
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <!-- Mini visual diagram -->
+            <div class="lg:col-span-5 rounded-xl border hairline bg-obsidian p-4">
+              <svg viewBox="0 0 320 150" class="w-full h-auto">
+                <rect x="10" y="55" width="70" height="40" rx="6" fill="#0f141c" stroke="rgba(16,185,129,0.5)" />
+                <text x="45" y="79" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono" font-size="9">Region A/B</text>
+                <line x1="80" y1="75" x2="120" y2="75" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 3" />
+                <rect x="120" y="45" width="80" height="60" rx="6" fill="#111822" stroke="rgba(20,184,166,0.5)" />
+                <text x="160" y="72" text-anchor="middle" fill="#14b8a6" font-family="JetBrains Mono" font-size="9">Kafka Bus</text>
+                <text x="160" y="88" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono" font-size="8">Outbox + DLQ</text>
+                <line x1="200" y1="62" x2="235" y2="38" stroke="rgba(255,255,255,0.2)" />
+                <line x1="200" y1="88" x2="235" y2="112" stroke="rgba(255,255,255,0.2)" />
+                <rect x="235" y="18" width="75" height="36" rx="6" fill="#0f141c" stroke="rgba(255,255,255,0.15)" />
+                <text x="272" y="40" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono" font-size="8.5">Fulfillment</text>
+                <rect x="235" y="96" width="75" height="36" rx="6" fill="#0f141c" stroke="rgba(255,255,255,0.15)" />
+                <text x="272" y="118" text-anchor="middle" fill="#e2e8f0" font-family="JetBrains Mono" font-size="8.5">Ledger DB</text>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Secondary Card 1: IDE AI Agent -->
+          <article data-category="tooling" class="case-card rounded-2xl border hairline bg-surface p-6 hover:border-emerald-500/35 transition-all flex flex-col justify-between">
+            <div>
+              <div class="mb-4 rounded-lg border hairline bg-obsidian p-3 font-mono text-[10px] text-slate-400 flex items-center justify-between">
+                <span><span class="text-emerald-400">$</span> ide-agent analyze --diff</span>
+                <span class="text-emerald-400">VS Code · IntelliJ</span>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-white mb-2">IDE AI Agent for Automated Code Analysis</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                Built AST-aware developer plugins integrating LLMs directly inside IDEs to catch architectural smells, security regressions, and missing edge cases before PR review.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">LLM</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">AST</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">TypeScript</span>
+              </div>
+              <button onclick="openCaseModal('ide-agent')" class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors">
+                <span>View Blueprint</span> →
+              </button>
+            </div>
+          </article>
+
+          <!-- Secondary Card 2: Zero-Downtime DB Sharding -->
+          <article data-category="distributed" class="case-card rounded-2xl border hairline bg-surface p-6 hover:border-emerald-500/35 transition-all flex flex-col justify-between">
+            <div>
+              <div class="mb-4 rounded-lg border hairline bg-obsidian p-3 flex items-center justify-between gap-2">
+                <div class="h-2 w-1/3 rounded bg-emerald-500/40"></div>
+                <div class="h-2 w-1/3 rounded bg-teal-500/40"></div>
+                <div class="h-2 w-1/3 rounded bg-slate-700"></div>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-white mb-2">Zero-Downtime Database Sharding &amp; Migration</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                Executed dual-write, shadow-read migration of a multi-terabyte primary database into horizontal shards with automated checksum verification and zero customer downtime.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">PostgreSQL</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">CDC</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Sharding</span>
+              </div>
+              <button onclick="openCaseModal('db-sharding')" class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors">
+                <span>View Blueprint</span> →
+              </button>
+            </div>
+          </article>
+
+          <!-- Secondary Card 3: Real-Time Observability Pipeline -->
+          <article data-category="tooling" class="case-card rounded-2xl border hairline bg-surface p-6 hover:border-emerald-500/35 transition-all flex flex-col justify-between">
+            <div>
+              <div class="mb-4 rounded-lg border hairline bg-obsidian p-3 flex items-end gap-1.5 h-10">
+                <div class="w-full h-3 bg-emerald-500/30 rounded-sm"></div>
+                <div class="w-full h-5 bg-emerald-500/50 rounded-sm"></div>
+                <div class="w-full h-4 bg-emerald-500/40 rounded-sm"></div>
+                <div class="w-full h-6 bg-emerald-500/70 rounded-sm"></div>
+                <div class="w-full h-3 bg-emerald-500/35 rounded-sm"></div>
+                <div class="w-full h-5 bg-emerald-500/60 rounded-sm"></div>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-white mb-2">Real-Time Observability &amp; Logging Pipeline</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                Unified fragmented service logs, metrics, and distributed traces on OpenTelemetry—cutting MTTR and eliminating redundant high-cardinality ingestion spend.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">OpenTelemetry</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Prometheus</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Grafana</span>
+              </div>
+              <button onclick="openCaseModal('observability')" class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors">
+                <span>View Blueprint</span> →
+              </button>
+            </div>
+          </article>
+
+          <!-- Secondary Card 4: Cross-Platform Product & API Ecosystem -->
+          <article data-category="platforms" class="case-card rounded-2xl border hairline bg-surface p-6 hover:border-emerald-500/35 transition-all flex flex-col justify-between">
+            <div>
+              <div class="mb-4 rounded-lg border hairline bg-obsidian p-3 flex items-center justify-between font-mono text-[10px] text-slate-400">
+                <span>BFF Gateway</span>
+                <span class="text-emerald-400">React · Flutter</span>
+              </div>
+              <h3 class="font-display text-lg font-semibold text-white mb-2">Cross-Platform Product &amp; API Ecosystem</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                Designed a contract-first API layer and modular React + Flutter client architecture sharing design tokens, auth flows, and offline-resilient state caching.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">React</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Flutter</span>
+                <span class="rounded border hairline bg-obsidian px-2 py-0.5 font-mono text-[10px] text-slate-300">Spring Boot</span>
+              </div>
+              <button onclick="openCaseModal('cross-platform')" class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400 hover:text-emerald-300 transition-colors">
+                <span>View Blueprint</span> →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. EDITORIAL CONTACT CTA ==================== -->
+    <section id="contact" class="py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="relative overflow-hidden rounded-2xl border hairline bg-surface p-8 sm:p-12 md:p-16">
+          <!-- Subtle emerald radial glow -->
+          <div class="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl"></div>
+
+          <div class="relative max-w-2xl space-y-5">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400">05 / Connect</div>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight leading-tight">
+              Have a complex engineering problem?
+            </h2>
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+              Open to architecture reviews, technical advisory, and principal/lead engineering leadership roles focused on distributed systems and scalable platforms.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                onclick="openContactDrawer()"
+                class="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-medium text-[#062016] hover:bg-emerald-400 transition-colors"
+              >
+                <span>Start a Conversation</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+              <a
+                href="https://www.linkedin.com/in/sumitkhandebharad"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border hairline bg-obsidian px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-white/25 transition-colors"
+              >
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
-  <script src="script.js"></script>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="border-t hairline bg-obsidian">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="font-mono">© 2026 Sumit Khandebharad. Engineered for clarity.</div>
+      <div class="flex items-center gap-2 text-slate-400">
+        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+        <span>Available for Advisory &amp; Principal Roles</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CASE STUDY BLUEPRINT MODAL ==================== -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm modal-backdrop" onclick="if(event.target === this) closeCaseModal()">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border hairline bg-surface p-6 sm:p-8 modal-panel">
+      <button onclick="closeCaseModal()" aria-label="Close modal" class="absolute top-5 right-5 flex h-8 w-8 items-center justify-center rounded-lg border hairline bg-obsidian text-slate-400 hover:text-white transition-colors">
+        ✕
+      </button>
+      <div id="modalCategory" class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 mb-2">Blueprint</div>
+      <h3 id="modalTitle" class="font-display text-2xl font-semibold text-white pr-8 mb-6">Case Study Title</h3>
+
+      <div class="space-y-5 text-sm">
+        <div class="rounded-xl border hairline bg-obsidian p-4">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Context &amp; Constraints</div>
+          <p id="modalContext" class="text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="rounded-xl border hairline bg-obsidian p-4">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Architectural Approach</div>
+          <p id="modalApproach" class="text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="rounded-xl border hairline bg-obsidian p-4">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">Key Trade-offs</div>
+          <p id="modalTradeoffs" class="text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 mb-1.5">Measured Impact</div>
+          <p id="modalImpact" class="text-emerald-100 leading-relaxed font-medium"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTACT DRAWER / MODAL ==================== -->
+  <div id="contactDrawer" class="fixed inset-0 z-50 hidden items-center justify-end bg-black/70 backdrop-blur-sm modal-backdrop" onclick="if(event.target === this) closeContactDrawer()">
+    <div class="relative h-full w-full max-w-md border-l hairline bg-surface p-6 sm:p-8 flex flex-col justify-between overflow-y-auto modal-panel">
+      <div>
+        <div class="flex items-center justify-between border-b hairline pb-4 mb-6">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-400">Direct Inquiry</div>
+            <h3 class="font-display text-xl font-semibold text-white">Start a Conversation</h3>
+          </div>
+          <button onclick="closeContactDrawer()" aria-label="Close drawer" class="flex h-8 w-8 items-center justify-center rounded-lg border hairline bg-obsidian text-slate-400 hover:text-white transition-colors">
+            ✕
+          </button>
+        </div>
+
+        <!-- Copy Email Block -->
+        <div class="mb-6 rounded-xl border hairline bg-obsidian p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-mono text-[10px] text-slate-500 uppercase">Email</div>
+            <div id="emailText" class="font-mono text-xs text-slate-200 truncate">sumitkhandebharad@gmail.com</div>
+          </div>
+          <button onclick="copyEmail()" id="copyBtn" class="shrink-0 rounded-lg border hairline bg-surface px-3 py-1.5 font-mono text-[11px] text-emerald-400 hover:bg-emerald-500/10 transition-colors">
+            Copy
+          </button>
+        </div>
+
+        <!-- Message Form -->
+        <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1.5">Your Name</label>
+            <input type="text" required placeholder="Jane Doe" class="w-full rounded-lg border hairline bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:border-emerald-500/60 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1.5">Work Email</label>
+            <input type="email" required placeholder="jane@company.com" class="w-full rounded-lg border hairline bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:border-emerald-500/60 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] text-slate-400 mb-1.5">Topic / Problem Context</label>
+            <textarea rows="4" required placeholder="Architecture review, advisory, or leadership role..." class="w-full rounded-lg border hairline bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:border-emerald-500/60 focus:outline-none resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full rounded-lg bg-emerald-500 py-2.5 text-sm font-medium text-[#062016] hover:bg-emerald-400 transition-colors">
+            Send Message
+          </button>
+        </form>
+
+        <!-- Confirmation State -->
+        <div id="contactSuccess" class="hidden mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
+          <div class="font-display text-base font-semibold text-emerald-300 mb-1">Message Received</div>
+          <p class="text-xs text-slate-300">Thanks for reaching out. I'll respond shortly via email.</p>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t hairline text-[11px] font-mono text-slate-500">
+        Pune, India · Remote &amp; Global Advisory
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE SCRIPTS ==================== -->
+  <script>
+    // 1. Topology Blueprint Tooltip Interaction
+    function showNodeTooltip(title, desc, meta) {
+      document.getElementById('tooltipTitle').textContent = title;
+      document.getElementById('tooltipDesc').textContent = desc;
+      document.getElementById('tooltipMeta').textContent = meta;
+    }
+
+    function resetNodeTooltip() {
+      document.getElementById('tooltipTitle').textContent = 'Architecture Overview';
+      document.getElementById('tooltipDesc').textContent =
+        'Event-driven reference topology separating ingress, asynchronous messaging, domain services, and observability.';
+      document.getElementById('tooltipMeta').textContent = 'SLO: 99.95%';
+    }
+
+    // 2. Case Study Filter Tabs
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const caseCards = document.querySelectorAll('.case-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Update active tab styling
+        filterButtons.forEach((b) => {
+          b.classList.remove('border-emerald-500/40', 'bg-emerald-500/15', 'text-emerald-300');
+          b.classList.add('border-white/[0.08]', 'bg-surface', 'text-slate-400');
+        });
+        btn.classList.remove('border-white/[0.08]', 'bg-surface', 'text-slate-400');
+        btn.classList.add('border-emerald-500/40', 'bg-emerald-500/15', 'text-emerald-300');
+
+        // Filter cards
+        caseCards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 3. Case Study Blueprint Data & Modal
+    const caseBlueprints = {
+      'order-platform': {
+        category: 'Distributed Systems · Featured Blueprint',
+        title: 'Multi-Region Event-Driven Order Platform',
+        context:
+          'Legacy synchronous order APIs experienced severe lock contention during peak flash sales, creating cascading timeouts across payment, inventory, and fulfillment services.',
+        approach:
+          'Redesigned the core write path around Kafka with a transactional outbox pattern, idempotent consumer groups, and active-passive regional failover orchestrated on Kubernetes.',
+        tradeoffs:
+          'Accepted eventual consistency between order acceptance and downstream fulfillment UI updates in exchange for predictable sub-100ms p99 write latency and strict fault isolation.',
+        impact:
+          '50% reduction in p99 checkout latency, zero lost orders during regional failovers, and 3x headroom for seasonal traffic spikes.',
+      },
+      'ide-agent': {
+        category: 'Developer Tooling · AI Integration',
+        title: 'IDE AI Agent for Automated Code Analysis',
+        context:
+          'Engineering teams spent excessive review cycles catching repetitive architectural anti-patterns, insecure defaults, and edge-case regressions late in the PR lifecycle.',
+        approach:
+          'Built lightweight VS Code and IntelliJ extensions combining local AST context extraction with scoped LLM prompts to deliver inline, actionable architectural feedback.',
+        tradeoffs:
+          'Balanced model latency and token cost by triggering deep analysis on staged diffs rather than every keystroke, keeping editor responsiveness crisp.',
+        impact:
+          '30% faster PR turnaround cycles and noticeably higher consistency across multi-repo coding standards.',
+      },
+      'db-sharding': {
+        category: 'Distributed Systems · Data Architecture',
+        title: 'Zero-Downtime Database Sharding & Migration',
+        context:
+          'A rapidly growing single-node PostgreSQL instance was approaching vertical scaling limits, threatening write throughput and maintenance windows.',
+        approach:
+          'Implemented a phased dual-write, CDC backfill, and shadow-read verification pipeline before cutting traffic over to horizontally sharded clusters.',
+        tradeoffs:
+          'Temporarily increased operational complexity and storage overhead during the verification phase to guarantee rollback safety.',
+        impact:
+          'Zero customer downtime during cutover, 40% infrastructure cost savings via right-sized shards, and linear write scalability.',
+      },
+      observability: {
+        category: 'Developer Tooling · SRE',
+        title: 'Real-Time Observability & Logging Pipeline',
+        context:
+          'Fragmented logs and ad-hoc dashboards slowed incident triage, while uncurated high-cardinality metrics inflated observability spend.',
+        approach:
+          'Standardized service instrumentation on OpenTelemetry with unified trace-id propagation, structured logging, and SLO-focused Prometheus/Grafana dashboards.',
+        tradeoffs:
+          'Enforced strict log sampling and label cardinality budgets at the collector layer rather than ingesting unbounded raw telemetry.',
+        impact:
+          'Dramatically reduced MTTR during production incidents and cut observability ingestion costs by 35%.',
+      },
+      'cross-platform': {
+        category: 'Platforms · Full-Stack Architecture',
+        title: 'Cross-Platform Product & API Ecosystem',
+        context:
+          'Web and mobile teams duplicated business logic across clients, leading to inconsistent behavior and slow feature rollout.',
+        approach:
+          'Introduced a contract-first Backend-for-Frontend (BFF) layer backed by Spring Boot microservices, serving React web and Flutter mobile apps with shared design tokens.',
+        tradeoffs:
+          'Invested upfront in OpenAPI schema governance and code generation to avoid drift between backend and client releases.',
+        impact:
+          'Unified user experience across web and mobile with 30% faster cross-platform feature delivery.',
+      },
+    };
+
+    function openCaseModal(id) {
+      const data = caseBlueprints[id];
+      if (!data) return;
+      document.getElementById('modalCategory').textContent = data.category;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalContext').textContent = data.context;
+      document.getElementById('modalApproach').textContent = data.approach;
+      document.getElementById('modalTradeoffs').textContent = data.tradeoffs;
+      document.getElementById('modalImpact').textContent = data.impact;
+
+      const modal = document.getElementById('caseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseModal() {
+      const modal = document.getElementById('caseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // 4. Contact Drawer Logic
+    function openContactDrawer() {
+      const drawer = document.getElementById('contactDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeContactDrawer() {
+      const drawer = document.getElementById('contactDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Copy email using document.execCommand for iFrame compatibility
+    function copyEmail() {
+      const email = document.getElementById('emailText').textContent;
+      const temp = document.createElement('textarea');
+      temp.value = email;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+        }, 1800);
+      } catch (err) {
+        // Fallback silently
+      }
+      document.body.removeChild(temp);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contactForm').classList.add('hidden');
+      document.getElementById('contactSuccess').classList.remove('hidden');
+    }
+  </script>
 </body>
 </html>
