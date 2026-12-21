@@ -1144,7 +1144,7 @@
       const senderEmail = document.getElementById('contactEmail').value.trim();
       const message = document.getElementById('contactMessage').value.trim();
 
-      const subject = `[Portfolio Inquiry] New Message from ${name}`;
+      const subject = `[Enquiry]  Message from ${name}`;
       const body = `Name: ${name}\nReply-To: ${senderEmail}\n\nMessage:\n${message}`;
 
       const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
